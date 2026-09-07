@@ -8,6 +8,7 @@ This repository is organized into labs, each covering specific shell commands an
 
 - **Lab 1**: Basic navigation, file listing, and paths with spaces
 - **Lab 2**: cat command, file operations, and redirection
+- **Lab 3**: System calls and process management
 
 ## Labs Overview
 
@@ -28,6 +29,14 @@ This repository is organized into labs, each covering specific shell commands an
 - Redirection operators (>, >>)
 - EOF signal (Ctrl+D)
 
+### Lab 3: System Calls and Process Management
+- mkdir - Creating directories
+- chmod - File permissions (777, 755, 644, etc.)
+- fork() - Process creation
+- getpid() and getppid() - Process identification
+- wait() - Parent-child synchronization
+- C programming examples for each system call
+
 ## Quick Start
 
 Navigate to any lab and run the demo script:
@@ -40,6 +49,19 @@ bash lab1_demo.sh
 # Lab 2
 cd lab2/scripts
 bash lab2_demo.sh
+
+# Lab 3
+cd lab3/scripts
+bash lab3_demo.sh
+```
+
+For Lab 3, you can also compile and run individual C programs:
+
+```bash
+cd lab3/programs
+make              # Compile all programs
+./fork_example    # Run specific example
+make clean        # Clean up compiled files
 ```
 
 ## Repository Structure
@@ -60,13 +82,31 @@ Operating-System-Shell-Commands/
 │   └── scripts/
 │       └── lab1_demo.sh        # Lab 1 demonstration
 │
-└── lab2/                        # Lab 2: cat and Redirection
-    ├── README.md               # Lab 2 overview
+├── lab2/                        # Lab 2: cat and Redirection
+│   ├── README.md               # Lab 2 overview
+│   ├── commands/               # Detailed documentation
+│   │   ├── cat.md
+│   │   └── redirection.md
+│   └── scripts/
+│       └── lab2_demo.sh        # Lab 2 demonstration
+│
+└── lab3/                        # Lab 3: System Calls
+    ├── README.md               # Lab 3 overview
     ├── commands/               # Detailed documentation
-    │   ├── cat.md
-    │   └── redirection.md
+    │   ├── mkdir.md
+    │   ├── chmod.md
+    │   ├── fork.md
+    │   ├── process-ids.md
+    │   └── wait.md
+    ├── programs/               # C program examples
+    │   ├── mkdir_example.c
+    │   ├── chmod_example.c
+    │   ├── fork_example.c
+    │   ├── getpid_example.c
+    │   ├── wait_example.c
+    │   └── Makefile
     └── scripts/
-        └── lab2_demo.sh        # Lab 2 demonstration
+        └── lab3_demo.sh        # Lab 3 demonstration
 ```
 
 ## Shell → Kernel → Hardware

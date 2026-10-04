@@ -9,6 +9,7 @@ This repository is organized into labs, each covering specific shell commands an
 - **Lab 1**: Basic navigation, file listing, and paths with spaces
 - **Lab 2**: cat command, file operations, and redirection
 - **Lab 3**: System calls and process management
+- **Lab 4**: Threads and concurrent programming
 
 ## Labs Overview
 
@@ -37,6 +38,14 @@ This repository is organized into labs, each covering specific shell commands an
 - wait() - Parent-child synchronization
 - C programming examples for each system call
 
+### Lab 4: Threads
+- pthread_create() - Creating threads
+- pthread_join() - Waiting for threads
+- pthread_t - Thread identifiers
+- Thread function format
+- Concurrent programming basics
+- C programming examples with pthread library
+
 ## Quick Start
 
 Navigate to any lab and run the demo script:
@@ -61,6 +70,15 @@ For Lab 3, you can also compile and run individual C programs:
 cd lab3/programs
 make              # Compile all programs
 ./fork_example    # Run specific example
+make clean        # Clean up compiled files
+```
+
+For Lab 4, compile and run thread programs:
+
+```bash
+cd lab4/programs
+make              # Compile all programs
+./thread1         # Run specific example (must use -pthread flag)
 make clean        # Clean up compiled files
 ```
 
@@ -96,6 +114,7 @@ Operating-System-Shell-Commands/
     │   ├── mkdir.md
     │   ├── chmod.md
     │   ├── fork.md
+    │   ├── fork-tutorial.md
     │   ├── process-ids.md
     │   └── wait.md
     ├── programs/               # C program examples
@@ -104,9 +123,29 @@ Operating-System-Shell-Commands/
     │   ├── fork_example.c
     │   ├── getpid_example.c
     │   ├── wait_example.c
+    │   ├── hello.c
+    │   ├── fork1.c
+    │   ├── fork2.c
+    │   ├── pid.c
+    │   ├── ppid.c
+    │   ├── wait.c
+    │   ├── fork_tree.c
     │   └── Makefile
     └── scripts/
         └── lab3_demo.sh        # Lab 3 demonstration
+
+└── lab4/                        # Lab 4: Threads
+    ├── README.md               # Lab 4 overview
+    ├── commands/               # Detailed documentation
+    │   └── threads-tutorial.md
+    └── programs/               # C program examples
+        ├── normal.c
+        ├── thread1.c
+        ├── thread1_numbers.c
+        ├── two.c
+        ├── hello_goodbye.c
+        ├── counting.c
+        └── Makefile
 ```
 
 ## Shell → Kernel → Hardware

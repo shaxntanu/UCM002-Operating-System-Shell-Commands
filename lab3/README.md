@@ -98,6 +98,7 @@ Detailed documentation for each command/system call is available in the `command
 - [mkdir.md](commands/mkdir.md) - Creating Directories
 - [chmod.md](commands/chmod.md) - File Permissions
 - [fork.md](commands/fork.md) - Process Creation
+- [fork-tutorial.md](commands/fork-tutorial.md) - Step-by-step fork() Tutorial (from Fork PDF)
 - [process-ids.md](commands/process-ids.md) - getpid() and getppid()
 - [wait.md](commands/wait.md) - Parent-Child Synchronization
 

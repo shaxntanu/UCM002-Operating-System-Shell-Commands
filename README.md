@@ -10,6 +10,7 @@ This repository is organized into labs, each covering specific shell commands an
 - **Lab 2**: cat command, file operations, and redirection
 - **Lab 3**: System calls and process management
 - **Lab 4**: Threads and concurrent programming
+- **Lab 5**: CPU scheduling algorithms
 
 ## Labs Overview
 
@@ -46,6 +47,13 @@ This repository is organized into labs, each covering specific shell commands an
 - Concurrent programming basics
 - C programming examples with pthread library
 
+### Lab 5: CPU Scheduling
+- FCFS (First Come, First Served)
+- Non-preemptive SJF (Shortest Job First)
+- Non-preemptive Priority scheduling
+- Round Robin scheduling with a time quantum
+- Gantt chart and waiting/turnaround time calculations
+
 ## Quick Start
 
 Navigate to any lab and run the demo script:
@@ -80,6 +88,15 @@ cd lab4/programs
 make              # Compile all programs
 ./thread1         # Run specific example (must use -pthread flag)
 make clean        # Clean up compiled files
+```
+
+For Lab 5, compile and run the CPU scheduler:
+
+```bash
+cd lab5/programs
+make
+./cpu_scheduling
+make clean
 ```
 
 ## Repository Structure
@@ -134,7 +151,7 @@ Operating-System-Shell-Commands/
     └── scripts/
         └── lab3_demo.sh        # Lab 3 demonstration
 
-└── lab4/                        # Lab 4: Threads
+├── lab4/                        # Lab 4: Threads
     ├── README.md               # Lab 4 overview
     ├── commands/               # Detailed documentation
     │   └── threads-tutorial.md
@@ -145,6 +162,12 @@ Operating-System-Shell-Commands/
         ├── two.c
         ├── hello_goodbye.c
         ├── counting.c
+        └── Makefile
+
+└── lab5/                        # Lab 5: CPU Scheduling
+    ├── README.md
+    └── programs/
+        ├── cpu_scheduling.c
         └── Makefile
 ```
 

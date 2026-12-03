@@ -161,6 +161,14 @@ Lists all files in long format, sorted by size, with human-readable file sizes.
 | `ls -d */` | List only directories |
 | `ls -lh` | Long format with human-readable sizes |
 | `ls -lt` | Long format sorted by modification time |
+| `ls -la` | Long format, including hidden entries |
+| `ls -R` | List subdirectories recursively |
+| `ls -r` | Reverse the selected sort order |
+| `ls -S` | Sort by file size, largest first |
+| `ls -t` | Sort by modification time, newest first |
+| `ls -i` | Show each entry's inode number |
+| `ls -F` | Add a marker such as `/` to file names |
+| `ls -1` | Print one entry per line |
 
 ---
 
@@ -194,6 +202,25 @@ file1.txt  file2.txt
 ```
 
 See [paths-and-quoting.md](paths-and-quoting.md) for more details.
+
+## Additional Options from the Basic Commands Lab
+
+These options can be combined where appropriate:
+
+| Option | Effect | Example |
+|--------|--------|---------|
+| `-h` | Show sizes in human-readable units when used with a size listing such as `-l` | `ls -lh` |
+| `-R` | Recursively list subdirectory contents | `ls -R Documents` |
+| `-t` | Sort by modification time, newest first | `ls -lt` |
+| `-r` | Reverse the active sort order | `ls -ltr` |
+| `-S` | Sort by file size, largest first | `ls -lS` |
+| `-i` | Display the inode number | `ls -i file.txt` |
+| `-F` | Append `/` to directories and other type markers | `ls -F` |
+| `-1` | Display one entry on each line | `ls -1` |
+
+For example, `ls -laSh` combines long format, hidden entries, size sorting, and
+human-readable sizes. `ls -d */` prints matching directory names without listing their
+contents.
 
 ## Tips
 

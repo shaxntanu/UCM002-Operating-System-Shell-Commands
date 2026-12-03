@@ -8,7 +8,21 @@ The `pwd` command stands for **Print Working Directory**. It displays the absolu
 
 ```bash
 pwd
+pwd -L
+pwd -P
 ```
+
+## Logical and Physical Paths
+
+The shell can keep a logical path that includes symbolic links. Use `-L` to print that
+logical path, or `-P` to resolve symbolic links and print the physical path:
+
+```bash
+pwd -L    # Print the logical path (the default in many shells)
+pwd -P    # Resolve symbolic links in the path
+```
+
+The result can differ when the current directory was reached through a symbolic link.
 
 ## Example
 

@@ -4,8 +4,8 @@
 #define RESOURCE_COUNT 4
 
 static void calculate_need(int need[PROCESS_COUNT][RESOURCE_COUNT],
-                           const int max[PROCESS_COUNT][RESOURCE_COUNT],
-                           const int allocation[PROCESS_COUNT][RESOURCE_COUNT])
+                           int max[PROCESS_COUNT][RESOURCE_COUNT],
+                           int allocation[PROCESS_COUNT][RESOURCE_COUNT])
 {
     for (int process = 0; process < PROCESS_COUNT; process++) {
         for (int resource = 0; resource < RESOURCE_COUNT; resource++) {
@@ -26,7 +26,7 @@ static void print_vector(const char *label, const int values[RESOURCE_COUNT])
 }
 
 static void print_matrix(const char *label,
-                         const int matrix[PROCESS_COUNT][RESOURCE_COUNT])
+                         int matrix[PROCESS_COUNT][RESOURCE_COUNT])
 {
     printf("\n%s matrix (columns A B C D):\n", label);
     for (int process = 0; process < PROCESS_COUNT; process++) {
@@ -52,8 +52,8 @@ static int can_finish(const int need[RESOURCE_COUNT],
 
 static int find_safe_sequence(
     const int available[RESOURCE_COUNT],
-    const int allocation[PROCESS_COUNT][RESOURCE_COUNT],
-    const int need[PROCESS_COUNT][RESOURCE_COUNT],
+    int allocation[PROCESS_COUNT][RESOURCE_COUNT],
+    int need[PROCESS_COUNT][RESOURCE_COUNT],
     int sequence[PROCESS_COUNT])
 {
     int work[RESOURCE_COUNT];
@@ -149,7 +149,7 @@ int main(void)
         {0, 1, 0, 0},
         {0, 0, 1, 1}
     };
-    const int max[PROCESS_COUNT][RESOURCE_COUNT] = {
+    int max[PROCESS_COUNT][RESOURCE_COUNT] = {
         {2, 0, 0, 0},
         {2, 2, 1, 1},
         {1, 0, 1, 1}

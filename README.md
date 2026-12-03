@@ -1,6 +1,6 @@
 # Operating System Shell Commands
 
-Basic shell commands for Operating Systems course, organized into lab-wise modules.
+Shell commands and Operating Systems lab topics, organized into lab-wise modules.
 
 ## Repository Structure
 
@@ -11,13 +11,20 @@ This repository is organized into labs, each covering specific shell commands an
 - **Lab 3**: System calls and process management
 - **Lab 4**: Threads and concurrent programming
 - **Lab 5**: CPU scheduling algorithms
+- **Lab 6**: Banker's Algorithm and deadlock avoidance
+- **Lab 7**: Orphan and zombie processes
+- **Lab 8**: Inter-process communication with ordinary pipes
+- **Lab 9**: Inter-process communication with message queues
+- **Lab 10**: Additional shell commands and Bash programming
+- **all-pdfs/**: The ten original source PDFs used for these labs
 
 ## Labs Overview
 
 ### Lab 1: Basic Shell Commands and Navigation
 - pwd, cd, ls commands
 - Directory navigation (cd .., cd ~)
-- Listing files with options (ls -l, ls -a, ls -lS)
+- Listing files with options (`ls -l`, `ls -a`, `ls -lS`, `ls -R`, `ls -t`, and more)
+- Logical and physical paths (`pwd -L`, `pwd -P`)
 - Handling paths with spaces (quoting and escaping)
 - Manual pages (man)
 - Clear screen
@@ -25,6 +32,7 @@ This repository is organized into labs, each covering specific shell commands an
 ### Lab 2: cat Command and Redirection
 - Displaying file contents
 - Concatenating multiple files
+- `cat` display options (`-n`, `-b`, `-s`, `-A`, `-E`, `-T`)
 - Creating files with cat >
 - Appending with cat >>
 - Standard input and output (stdin/stdout)
@@ -38,6 +46,7 @@ This repository is organized into labs, each covering specific shell commands an
 - getpid() and getppid() - Process identification
 - wait() - Parent-child synchronization
 - C programming examples for each system call
+- GCC setup, source editing, compilation, and execution
 
 ### Lab 4: Threads
 - pthread_create() - Creating threads
@@ -53,6 +62,46 @@ This repository is organized into labs, each covering specific shell commands an
 - Non-preemptive Priority scheduling
 - Round Robin scheduling with a time quantum
 - Gantt chart and waiting/turnaround time calculations
+
+### Lab 6: Banker's Algorithm
+- Calculate the Need matrix
+- Find a safe sequence
+- Grant a safe request or reject and roll back an unsafe request
+
+### Lab 7: Orphan and Zombie Processes
+- Observe a child after its parent exits
+- Inspect a zombie before the parent calls `waitpid()`
+
+### Lab 8: Inter-Process Communication with Pipes
+- Create a pipe and communicate from parent to child
+- Close unused descriptors and read until end-of-file
+- Compare ordinary pipes with named FIFOs
+
+### Lab 9: Inter-Process Communication with Message Queues
+- Create a System V message queue
+- Send and receive typed messages
+- Inspect queues with `ipcs` and remove them with `ipcrm`
+
+### Lab 10: Shell Commands and Programming
+- `expr`, `locate`, `type`, `ping`, `help`, and command chaining
+- Vim editing keys, permissions, paths, and session commands
+- Bash input, arithmetic, decisions, loops, and string comparison
+- Nine small Bash script examples
+
+## PDF-to-Lab Coverage
+
+| Source PDF | Covered in |
+|------------|------------|
+| [Banker_s Algorithm.pdf](all-pdfs/Banker_s%20Algorithm.pdf) | [Lab 6](lab6/) |
+| [Basic commands.pdf](all-pdfs/Basic%20commands.pdf) | [Lab 1](lab1/), [Lab 2](lab2/), [Lab 3](lab3/) |
+| [Fork().pdf](all-pdfs/Fork%28%29.pdf) | [Lab 3](lab3/) |
+| [LAB Basic Commands.pdf](all-pdfs/LAB%20Basic%20Commands.pdf) | [Lab 1](lab1/), [Lab 3](lab3/), [Lab 10](lab10/) |
+| [msg queues.pdf](all-pdfs/msg%20queues.pdf) | [Lab 9](lab9/) |
+| [Orphan and Zombie.pdf](all-pdfs/Orphan%20and%20Zombie.pdf) | [Lab 7](lab7/) |
+| [PIPE.pdf](all-pdfs/PIPE.pdf) | [Lab 8](lab8/) |
+| [Scheduling algorithms.pdf](all-pdfs/Scheduling%20algorithms.pdf) | [Lab 5](lab5/) |
+| [Shell Programming.pdf](all-pdfs/Shell%20Programming.pdf) | [Lab 10](lab10/) |
+| [Threads.pdf](all-pdfs/Threads.pdf) | [Lab 4](lab4/) |
 
 ## Quick Start
 
@@ -99,76 +148,81 @@ make
 make clean
 ```
 
+For Labs 6 through 9, compile and run the C examples from each lab's `programs` directory:
+
+```bash
+cd lab6/programs
+make
+./bankers
+make clean
+```
+
+Use the same `make`, run, and `make clean` pattern in `lab7/programs`, `lab8/programs`, and
+`lab9/programs`. Lab 7's zombie example pauses for 15 seconds so it can be inspected from a
+second terminal.
+
+Run a Lab 10 Bash example from the repository root:
+
+```bash
+bash lab10/scripts/fibonacci.sh
+```
+
 ## Repository Structure
 
 ```
 Operating-System-Shell-Commands/
 ├── README.md                    # This file
-│
-├── lab1/                        # Lab 1: Basic Commands
-│   ├── README.md               # Lab 1 overview
-│   ├── commands/               # Detailed documentation
-│   │   ├── pwd.md
-│   │   ├── cd.md
-│   │   ├── ls.md
-│   │   ├── clear.md
-│   │   ├── paths-and-quoting.md
-│   │   └── man.md
+├── lab1/                        # Basic commands and navigation
+│   ├── README.md
+│   ├── commands/
 │   └── scripts/
-│       └── lab1_demo.sh        # Lab 1 demonstration
-│
-├── lab2/                        # Lab 2: cat and Redirection
-│   ├── README.md               # Lab 2 overview
-│   ├── commands/               # Detailed documentation
-│   │   ├── cat.md
-│   │   └── redirection.md
+├── lab2/                        # cat, file display, and redirection
+│   ├── README.md
+│   ├── commands/
 │   └── scripts/
-│       └── lab2_demo.sh        # Lab 2 demonstration
-│
-└── lab3/                        # Lab 3: System Calls
-    ├── README.md               # Lab 3 overview
-    ├── commands/               # Detailed documentation
-    │   ├── mkdir.md
-    │   ├── chmod.md
-    │   ├── fork.md
-    │   ├── fork-tutorial.md
-    │   ├── process-ids.md
-    │   └── wait.md
-    ├── programs/               # C program examples
-    │   ├── mkdir_example.c
-    │   ├── chmod_example.c
-    │   ├── fork_example.c
-    │   ├── getpid_example.c
-    │   ├── wait_example.c
-    │   ├── hello.c
-    │   ├── fork1.c
-    │   ├── fork2.c
-    │   ├── pid.c
-    │   ├── ppid.c
-    │   ├── wait.c
-    │   ├── fork_tree.c
-    │   └── Makefile
-    └── scripts/
-        └── lab3_demo.sh        # Lab 3 demonstration
-
-├── lab4/                        # Lab 4: Threads
-    ├── README.md               # Lab 4 overview
-    ├── commands/               # Detailed documentation
-    │   └── threads-tutorial.md
-    └── programs/               # C program examples
-        ├── normal.c
-        ├── thread1.c
-        ├── thread1_numbers.c
-        ├── two.c
-        ├── hello_goodbye.c
-        ├── counting.c
-        └── Makefile
-
-└── lab5/                        # Lab 5: CPU Scheduling
-    ├── README.md
-    └── programs/
-        ├── cpu_scheduling.c
-        └── Makefile
+├── lab3/                        # System calls and process management
+│   ├── README.md
+│   ├── commands/
+│   ├── programs/
+│   └── scripts/
+├── lab4/                        # Threads
+│   ├── README.md
+│   ├── commands/
+│   └── programs/
+├── lab5/                        # CPU scheduling
+│   ├── README.md
+│   └── programs/
+├── lab6/                        # Banker's Algorithm
+│   ├── README.md
+│   ├── commands/
+│   └── programs/
+├── lab7/                        # Orphan and zombie processes
+│   ├── README.md
+│   ├── commands/
+│   └── programs/
+├── lab8/                        # Ordinary pipes
+│   ├── README.md
+│   ├── commands/
+│   └── programs/
+├── lab9/                        # System V message queues
+│   ├── README.md
+│   ├── commands/
+│   └── programs/
+├── lab10/                       # Shell commands and Bash programming
+│   ├── README.md
+│   ├── commands/
+│   └── scripts/
+└── all-pdfs/                    # Original PDF source material, unchanged
+    ├── Banker_s Algorithm.pdf
+    ├── Basic commands.pdf
+    ├── Fork().pdf
+    ├── LAB Basic Commands.pdf
+    ├── msg queues.pdf
+    ├── Orphan and Zombie.pdf
+    ├── PIPE.pdf
+    ├── Scheduling algorithms.pdf
+    ├── Shell Programming.pdf
+    └── Threads.pdf
 ```
 
 ## Shell → Kernel → Hardware

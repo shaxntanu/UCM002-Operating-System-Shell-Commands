@@ -369,6 +369,12 @@ cat "my file.txt"
 | `-b` | Number non-empty lines only | `cat -b file.txt` |
 | `-s` | Squeeze multiple blank lines | `cat -s file.txt` |
 | `-E` | Display `$` at end of lines | `cat -E file.txt` |
+| `-T` | Display tab characters as `^I` | `cat -T file.txt` |
+| `-A` | Display non-printing characters, line endings, and tabs | `cat -A file.txt` |
+
+On GNU `cat`, `-A` is equivalent to `-vET`: it makes non-printing characters visible,
+marks line endings with `$`, and shows tabs as `^I`. These options change the display only;
+they do not edit the file.
 
 ## Related Commands
 

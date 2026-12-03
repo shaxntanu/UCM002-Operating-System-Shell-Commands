@@ -7,6 +7,7 @@ File operations using cat command, output redirection, and understanding standar
 ### Display and Create Files
 - **cat** - Display and concatenate files
 - **cat -n** - Display with line numbers
+- **cat -b / -s / -E / -T / -A** - Number non-empty lines, squeeze blanks, and display line endings, tabs, and non-printing characters
 - **cat > file** - Create/overwrite file from input
 - **cat >> file** - Append to file from input
 
@@ -24,6 +25,11 @@ File operations using cat command, output redirection, and understanding standar
 | `cat file` | Display file contents | `cat hello.txt` |
 | `cat file1 file2` | Concatenate files | `cat part1 part2` |
 | `cat -n file` | Display with line numbers | `cat -n script.sh` |
+| `cat -b file` | Number non-empty lines | `cat -b notes.txt` |
+| `cat -s file` | Squeeze repeated blank lines | `cat -s notes.txt` |
+| `cat -E file` | Mark line endings with `$` | `cat -E notes.txt` |
+| `cat -T file` | Show tabs as `^I` | `cat -T notes.txt` |
+| `cat -A file` | Show non-printing characters and line endings | `cat -A notes.txt` |
 | `cat` | Read from stdin | `cat` (then type, Ctrl+D to exit) |
 | `cat > file` | Create/overwrite file | `cat > new.txt` |
 | `cat >> file` | Append to file | `cat >> existing.txt` |

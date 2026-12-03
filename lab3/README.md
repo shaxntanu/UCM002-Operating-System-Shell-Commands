@@ -20,6 +20,8 @@ System calls for directory creation, file permissions, and process management in
 |------------------|---------|---------|
 | `mkdir dir` | Create directory | `mkdir ABCD` |
 | `mkdir -p dir/subdir` | Create nested directories | `mkdir -p test/subdir` |
+| `mkdir --parents dir/subdir` | Long form of `mkdir -p` | `mkdir --parents test/subdir` |
+| `mkdir --verbose dir` | Print each created directory | `mkdir --verbose testdir` |
 | `chmod 755 file` | Change file permissions | `chmod 755 script.sh` |
 | `fork()` | Create new process | Returns PID in parent, 0 in child |
 | `getpid()` | Get current process ID | Returns current PID |

@@ -43,6 +43,11 @@ mkdir -p parent/child/grandchild
 ```
 
 Without `-p`, this would fail if `parent` or `child` don't exist. With `-p`, all intermediate directories are created.
+The long option `--parents` has the same effect:
+
+```bash
+mkdir --parents parent/child/grandchild
+```
 
 ### Create multiple directories:
 ```bash
@@ -67,6 +72,7 @@ Prints a message for each directory created:
 ```
 mkdir: created directory 'ABCD'
 ```
+The long option `--verbose` is an alias for `-v`.
 
 ## Examples
 
@@ -85,6 +91,9 @@ mkdir -m 700 private_folder
 
 # Combine options
 mkdir -pv parent/child/grandchild
+
+# Long option forms
+mkdir --parents --verbose parent/child/grandchild
 ```
 
 ## System Call: mkdir()
@@ -169,9 +178,11 @@ mkdir: cannot create directory 'parent/child': No such file or directory
 ```bash
 mkdir dirname              # Create directory
 mkdir -p path/to/dir      # Create nested directories
+mkdir --parents path/to/dir # Long form of -p
 mkdir dir1 dir2           # Create multiple directories
 mkdir -m 755 dirname      # Create with specific permissions
 mkdir -v dirname          # Verbose output
+mkdir --verbose dirname   # Long form of -v
 ```
 
 Key points:

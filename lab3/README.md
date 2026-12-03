@@ -66,6 +66,18 @@ Makes parent process wait until child process terminates. Prevents zombie proces
 
 ## Running the Examples
 
+### Check or install the C build tools
+
+```bash
+gcc --version
+sudo apt update
+sudo apt install build-essential
+```
+
+Run the installation commands only if GCC is missing. See
+[c-setup-and-compile.md](commands/c-setup-and-compile.md) for the full setup and compile
+workflow.
+
 ### Compile C programs:
 ```bash
 cd lab3/programs
@@ -101,5 +113,6 @@ Detailed documentation for each command/system call is available in the `command
 - [fork-tutorial.md](commands/fork-tutorial.md) - Step-by-step fork() Tutorial (from Fork PDF)
 - [process-ids.md](commands/process-ids.md) - getpid() and getppid()
 - [wait.md](commands/wait.md) - Parent-Child Synchronization
+- [c-setup-and-compile.md](commands/c-setup-and-compile.md) - Create, compile, and run a C program
 
 C program examples are in the `programs/` directory.
